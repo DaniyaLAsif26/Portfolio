@@ -35,7 +35,13 @@ export default function CaseStudy() {
                     <Link to="/#work" className="self-start py-3 font-semibold">Back to all builds</Link>
                     <p className="text-sm font-semibold">Freelance case study · {p.industry} · {p.date}</p>
                     <h1 className="text-4xl leading-[1.15] md:text-[56px]">{p.title}: {p.tagline}</h1>
-                    <Screenshot src={p.image} label="Main product screenshot" className="aspect-16/8 border-8 border-wood bg-paper" />
+                    {(p.live || p.code) && (
+                        <div className="flex flex-wrap gap-3">
+                            {p.live && <PixelButton href={p.live} small>Visit site</PixelButton>}
+                            {p.code && <PixelButton href={p.code} variant="stone" small>View code</PixelButton>}
+                        </div>
+                    )}
+                    <Screenshot src={p.image} label={`${p.title} home page`} className="aspect-16/8 border-8 border-wood bg-paper" />
                 </div>
                 <GroundStrip />
             </div>
@@ -57,7 +63,7 @@ export default function CaseStudy() {
 
                 <div className="grid gap-7 md:grid-cols-2">
                     {p.shots.map((s, i) => (
-                        <Screenshot key={s.label} src={s.src} label={s.label} tint={tints[(i + 1) % tints.length]} className="aspect-4/3 border-8 border-wood" />
+                        <Screenshot key={s.label} src={s.src} label={s.label} tint={tints[(i + 1) % tints.length]} className="aspect-16/10 border-8 border-wood" />
                     ))}
                 </div>
 

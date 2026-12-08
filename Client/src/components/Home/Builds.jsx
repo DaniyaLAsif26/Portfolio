@@ -9,11 +9,14 @@ import { tints, wrap } from '../../constants/layout'
 function ProjectCard({ project, tint }) {
     return (
         <article className={`${lift} flex flex-col border-6 border-wood bg-paper shadow-[0_0_0_2px_#6d5439]`}>
-            <Screenshot src={project.image} label="Project screenshot" tint={tint} className="aspect-16/10" />
-            <div className="flex flex-col gap-2.5 p-5.5">
+            <Screenshot src={project.image} label={project.image ? `${project.title} home page` : 'Project screenshot'} tint={tint} className="aspect-16/10" />
+            <div className="flex grow flex-col gap-2.5 p-5.5">
                 <h3 className="text-[26px]">{project.title}</h3>
                 <p className="leading-relaxed">{project.summary}</p>
-                <Link to={`/projects/${project.slug}`} className="self-start py-3 font-semibold text-link">Open case study</Link>
+                <div className="mt-auto flex flex-wrap gap-x-6">
+                    <Link to={`/projects/${project.slug}`} className="py-3 font-semibold text-link">Open case study</Link>
+                    {project.live && <a href={project.live} target="_blank" rel="noreferrer" className="py-3 font-semibold text-link">Visit site</a>}
+                </div>
             </div>
         </article>
     )
@@ -24,7 +27,7 @@ export default function Builds() {
     return (
         <section id="work" className={`${wrap} flex scroll-mt-6 flex-col gap-8 pt-24`}>
             <SectionHeading title="Freelance builds" text="Client work: the problem, what I built, and what changed." />
-            <div className="grid gap-7 md:grid-cols-3">
+            <div className="grid gap-7 md:grid-cols-2">
                 {projects.map((p, i) => <ProjectCard key={p.slug} project={p} tint={tints[i % tints.length]} />)}
             </div>
         </section>
