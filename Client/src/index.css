@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/* Block-world palette. Usable anywhere as bg-sky, text-ink, border-wood, etc. */
+@theme {
+  --font-sans: "Inter Variable", sans-serif;
+  --font-pixel: "Pixelify Sans Variable", monospace;
+
+  --color-sky: #d6e6e8;
+  --color-page: #eef0e6;
+  --color-paper: #f9f8f1;
+  --color-ink: #2f3a36;
+  --color-ink-soft: #55605a;
+  --color-grass: #8fb578;
+  --color-dirt: #a98467;
+  --color-wood: #b8956a;
+  --color-primary: #4f7a4a;
+  --color-link: #3f6a3c;
+  --color-gold: #e6c577;
+  --color-sun: #f3e0a6;
+  --color-ui-panel: #c9c9c2;
+  --color-ui-slot: #bdbdb5;
+  --color-ui-dark: #34342f;
+  --color-bevel-light: #f4f4ee;
+  --color-bevel-dark: #55554e;
+  --color-tooltip-bg: #2e2638;
+  --color-tooltip-border: #6f5a9a;
+
+  /* Hero motion, paired with motion-reduce:animate-none */
+  --animate-float: float 8s ease-in-out infinite;
+  --animate-drift: drift 24s ease-in-out infinite alternate;
+
+  @keyframes float {
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes drift {
+    from { transform: translateX(-30px); }
+    to { transform: translateX(40px); }
+  }
+}
+
+@layer base {
+  body { background: var(--color-page); color: var(--color-ink); }
+  h1, h2, h3 { font-family: var(--font-pixel); font-weight: 700; line-height: 1.2; }
+  a:hover { color: var(--color-link); }
+  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+}
+
+/* Game UI: sunken slot (light bottom-right) and raised panel */
+@utility bevel-in {
+  border: 3px solid;
+  border-color: var(--color-bevel-dark) var(--color-bevel-light) var(--color-bevel-light) var(--color-bevel-dark);
+}
+@utility panel {
+  background: var(--color-ui-panel);
+  border: 3px solid #3d3d37;
+  box-shadow: inset 4px 4px 0 var(--color-bevel-light), inset -4px -4px 0 #85857d;
+}
+
+/* Grass and dirt strip: one 64x56 tile repeated */
+@utility ground {
+  height: 56px;
+  background: var(--color-dirt) repeat-x url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='56' shape-rendering='crispEdges'><path fill='%238fb578' d='M0 0h64v16H0zM8 16h8v8H8zM32 16h16v8H32zM56 16h8v8h-8z'/><path fill='%23a3c68c' d='M0 0h8v8H0zM40 0h8v8h-8z'/><path fill='%237da368' d='M24 8h8v8h-8zM48 8h8v8h-8z'/><path fill='%2394715a' d='M0 32h8v8H0zM24 40h8v8h-8zM48 24h8v8h-8z'/><path fill='%23bb9778' d='M16 24h8v8h-8zM40 48h8v8h-8z'/></svg>");
+}

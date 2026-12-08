@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "client",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "Client"],
+      "port": 5173
+    },
+    {
+      "name": "client-verify",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "Client", "--", "--bypass-lock", "--port", "5180", "--strictPort"],
+      "port": 5180
+    }
+  ]
+}
