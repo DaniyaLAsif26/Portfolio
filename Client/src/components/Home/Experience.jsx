@@ -7,8 +7,14 @@ import { experience } from '../../constants/experience'
 // Decorative only - not a skill score
 function XpBar() {
     return (
-        <div className="flex flex-col items-center gap-2">
-            <p className="text-center font-pixel text-[22px] text-link">XP: job quests + freelance quests</p>
+        <div className="flex flex-col items-center gap-1">
+            <p
+                aria-label="Experience level 0.8"
+                className="font-pixel text-[18px] leading-none text-[#80ff20]"
+                style={{ textShadow: '2px 0 #000, -2px 0 #000, 0 2px #000, 0 -2px #000' }}
+            >
+                0.8
+            </p>
             <div
                 aria-hidden="true"
                 className="h-4.5 w-full border-3 border-ui-dark"
@@ -26,14 +32,11 @@ function ExperienceCard({ job }) {
             </div>
             <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-2.5 border-3 border-[#8a8a80] bg-ui-dark px-6.5 py-5.5 text-white">
                 <h3 className="text-[26px] text-sun">{job.title}</h3>
-                <p className="font-semibold text-[#c8e0bb]">{job.meta}</p>
-                {job.skills && <p className="text-sm text-[#d8d2c4]">Skills: {job.skills.join(' · ')}</p>}
-                <ul className="list-disc pl-5 leading-[1.8]">
-                    {job.points.map((point) => <li key={point}>{point}</li>)}
-                    {job.link && (
-                        <li><Link to={job.link.to} className="text-sun underline focus-visible:outline-sun">{job.link.label}</Link></li>
-                    )}
-                </ul>
+                <p className="text-lg font-semibold">{job.company}</p>
+                <p className="text-[#c8e0bb]">{job.type} · {job.dates}</p>
+                {job.link && (
+                    <Link to={job.link.to} className="w-fit text-sun underline focus-visible:outline-sun">{job.link.label}</Link>
+                )}
             </div>
         </li>
     )

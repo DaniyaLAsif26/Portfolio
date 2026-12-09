@@ -10,6 +10,7 @@ export const skills = [
     { name: 'HTML', icon: 'html5', slot: 0 },
     { name: 'CSS', icon: 'css3', slot: 1 },
     { name: 'Tailwind CSS', icon: 'tailwindcss', slot: 2 },
+    { name: 'Redux', icon: 'redux', slot: 3 },
     { name: 'Docker', icon: 'docker', slot: 9 },
     { name: 'Git', icon: 'git', slot: 18 },
 ]
