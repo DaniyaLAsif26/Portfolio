@@ -8,6 +8,7 @@ export const projects = [
         title: 'Vision Diagnostic Centre',
         tagline: 'test booking with home sample collection',
         summary: 'Online test and package booking for a diagnostic lab in Hyderabad, with an admin panel for the lab.',
+        image: '/shots/vision-diagnostic-1.jpg',
         industry: 'Healthcare',
         date: 'Dec 2026',
         role: 'Full stack developer',
@@ -22,8 +23,12 @@ export const projects = [
             'Sign-up with email OTP',
             'Admin panel to manage tests and packages',
         ],
-        shots: [{ label: 'Booking page' }, { label: 'Admin panel' }],
+        shots: [
+            { label: 'Health packages', src: '/shots/vision-diagnostic-2.jpg' },
+            { label: 'Cart', src: '/shots/vision-diagnostic-3.jpg' },
+        ],
         flow: ['React UI', 'Express + Node API', 'Prisma', 'PostgreSQL'],
+        live: 'https://diagnostics-site-frontend.vercel.app',
         code: `${github}/Diagnostic-2`,
     },
     {
