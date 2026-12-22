@@ -1,4 +1,4 @@
-// Freelance case studies. Anything in [brackets] is a placeholder for the owner to fill in.
+// Freelance case studies. A result or problem in [brackets] is a placeholder and stays hidden until filled in.
 // Optional: image and shots[].src (files in public/shots), live and code links.
 const github = 'https://github.com/DaniyaLAsif26'
 

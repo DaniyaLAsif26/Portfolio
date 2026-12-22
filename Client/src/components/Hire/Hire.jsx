@@ -4,6 +4,7 @@ import ContactForm from '../Forms/ContactForm'
 import { GroundStrip } from '../Common/SectionAccents'
 import { tiers } from '../../constants/tiers'
 import { wrap } from '../../constants/layout'
+import { isFilled } from '../../utils/isFilled'
 
 /** /hire: Wood / Iron / Diamond tiers and the enquiry form. */
 export default function Hire() {
@@ -21,7 +22,7 @@ export default function Hire() {
                     {tiers.map((t) => (
                         <div key={t.name} className="border-t-18 bg-paper p-7" style={{ borderColor: t.color }}>
                             <h2 className="text-3xl">{t.name}</h2>
-                            <p className="my-2 font-semibold">{t.label}</p>
+                            <p className="my-2 font-semibold">{isFilled(t.price) ? `${t.label} · ${t.price}` : t.label}</p>
                             <p className="leading-[1.7]">{t.text}</p>
                         </div>
                     ))}

@@ -7,6 +7,7 @@ import { GroundStrip } from '../Common/SectionAccents'
 import CaseStudyNotFound from './CaseStudyNotFound'
 import { projects } from '../../constants/projects'
 import { tints } from '../../constants/layout'
+import { isFilled } from '../../utils/isFilled'
 
 const page = 'mx-auto flex max-w-267.5 flex-col px-6'
 
@@ -26,7 +27,8 @@ export default function CaseStudy() {
     const p = projects.find((x) => x.slug === slug)
     if (!p) return <CaseStudyNotFound />
 
-    const facts = [['My role', p.role], ['Timeline', p.timeline], ['Stack', p.stack], ['Result', p.result]]
+    const facts = [['My role', p.role], ['Timeline', p.timeline], ['Stack', p.stack], ['Result', p.result]].filter(([, value]) => isFilled(value))
+    const shots = p.shots.filter((s) => s.src)
 
     return (
         <>
@@ -41,13 +43,13 @@ export default function CaseStudy() {
                             {p.code && <PixelButton href={p.code} variant="stone" small>View code</PixelButton>}
                         </div>
                     )}
-                    <Screenshot src={p.image} label={`${p.title} home page`} className="aspect-16/8 border-8 border-wood bg-paper" />
+                    {p.image && <Screenshot src={p.image} label={`${p.title} home page`} className="aspect-16/8 border-8 border-wood bg-paper" />}
                 </div>
                 <GroundStrip />
             </div>
 
             <main className={`${page} gap-14 pt-16 pb-24`}>
-                <div className="panel grid gap-1.5 p-3 sm:grid-cols-2 lg:grid-cols-4">
+                <div className={`panel grid gap-1.5 p-3 ${facts.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3'}`}>
                     {facts.map(([label, value]) => (
                         <div key={label} className="bg-paper p-5">
                             <p className="text-[13px] font-semibold text-ink-soft">{label}</p>
@@ -56,16 +58,18 @@ export default function CaseStudy() {
                     ))}
                 </div>
 
-                <Block title="The problem"><p>{p.problem}</p></Block>
+                {isFilled(p.problem) && <Block title="The problem"><p>{p.problem}</p></Block>}
                 <Block title="What I built">
                     <ul className="list-disc pl-5 leading-loose">{p.built.map((item) => <li key={item}>{item}</li>)}</ul>
                 </Block>
 
-                <div className="grid gap-7 md:grid-cols-2">
-                    {p.shots.map((s, i) => (
-                        <Screenshot key={s.label} src={s.src} label={s.label} tint={tints[(i + 1) % tints.length]} className="aspect-16/10 border-8 border-wood" />
-                    ))}
-                </div>
+                {shots.length > 0 && (
+                    <div className="grid gap-7 md:grid-cols-2">
+                        {shots.map((s) => (
+                            <Screenshot key={s.label} src={s.src} label={s.label} className="aspect-16/10 border-8 border-wood" />
+                        ))}
+                    </div>
+                )}
 
                 <Block title="Under the hood">
                     <div className="flex flex-wrap items-center gap-3 text-base font-semibold">
